@@ -1,0 +1,134 @@
+*inferno-haiku.txt*  俳句の精神性をNeovimで体現するプラグイン
+
+                       inferno-haiku.nvim
+
+"Burn away the noise, keep only the essence"
+（雑音を焼き払い、本質だけを残せ）
+
+==============================================================================
+目次                                                    *inferno-haiku-contents*
+
+    1. 概要 ................................. |inferno-haiku-introduction|
+    2. 要件 ................................. |inferno-haiku-requirements|
+    3. インストール ......................... |inferno-haiku-installation|
+    4. 使い方 ............................... |inferno-haiku-usage|
+    5. コマンド ............................. |inferno-haiku-commands|
+    6. 設定 ................................. |inferno-haiku-configuration|
+    7. ライセンス ........................... |inferno-haiku-license|
+
+==============================================================================
+1. 概要                                            *inferno-haiku-introduction*
+
+inferno-haiku.nvimは、コードの本質だけを残し、冗長な部分をビジュアル的に
+削ぎ落とすことで、俳句の精神性（5-7-5）をNeovimで体現するプラグインです。
+
+バッファ内のテキストから5-7-5の文字数パターンに最も近い3行を選出し、
+他の行を美しいアニメーション（燃焼→灰化→崩落）で消し去ります。
+
+==============================================================================
+2. 要件                                            *inferno-haiku-requirements*
+
+- Neovim 0.9.0以上
+
+依存関係: なし（ゼロ依存）
+
+==============================================================================
+3. インストール                                    *inferno-haiku-installation*
+
+lazy.nvim を使用する場合:
+>lua
+    {
+      'your-username/inferno-haiku.nvim',
+      config = function()
+        require('inferno-haiku').setup({
+          -- 設定はオプション
+        })
+      end,
+    }
+<
+
+vim-plug を使用する場合:
+>vim
+    Plug 'your-username/inferno-haiku.nvim'
+<
+
+==============================================================================
+4. 使い方                                                 *inferno-haiku-usage*
+
+1. 任意のテキストファイルを開く
+2. `:InfernoHaiku` コマンドを実行
+3. 5-7-5パターンに従って行が選出され、アニメーションが開始される
+4. 元に戻すには `:InfernoRestore` コマンドを実行
+
+==============================================================================
+5. コマンド                                            *inferno-haiku-commands*
+
+                                                              *:InfernoHaiku*
+:InfernoHaiku
+    現在のバッファに対して俳句モードを適用します。
+    5-7-5の文字数に最も近い3行を選出し、他の行をアニメーションで
+    消し去ります。
+
+                                                            *:InfernoRestore*
+:InfernoRestore
+    バッファを元の状態に復元します。
+
+==============================================================================
+6. 設定                                          *inferno-haiku-configuration*
+
+setup()関数でプラグインの動作をカスタマイズできます。
+
+デフォルト設定:
+>lua
+    require('inferno-haiku').setup({
+      -- アニメーション速度（FPS）
+      fps = 50,
+
+      -- 対象パターン（5-7-5）
+      pattern = { 5, 7, 5 },
+
+      -- アニメーション有効/無効
+      animation_enabled = true,
+
+      -- 燃焼エフェクト設定
+      fire = {
+        enabled = true,
+        duration = 300, -- ms
+        colors = { '#FFFF00', '#FFA500', '#FF4500', '#8B0000' },
+        phases = {
+          ignition = 300,  -- 発火フェーズ (ms)
+          burning = 500,   -- 燃焼フェーズ (ms)
+          ashing = 400,    -- 灰化フェーズ (ms)
+          falling = 1000,  -- 崩落フェーズ (ms)
+        },
+      },
+
+      -- 灰化設定
+      ash = {
+        char = '░',      -- 灰を表す文字
+        color = '#808080',
+      },
+
+      -- 重力加速度
+      gravity = 0.5,
+
+      -- 選択された行のハイライト
+      highlight_group = 'Visual',
+    })
+<
+
+キーマップの例:
+>lua
+    vim.keymap.set('n', '<leader>ah', '<cmd>InfernoHaiku<CR>',
+      { desc = 'Ash Haiku Mode' })
+    vim.keymap.set('n', '<leader>ar', '<cmd>InfernoRestore<CR>',
+      { desc = 'Restore Buffer' })
+<
+
+==============================================================================
+7. ライセンス                                           *inferno-haiku-license*
+
+MIT License
+
+==============================================================================
+vim:tw=78:ts=8:ft=help:norl:
